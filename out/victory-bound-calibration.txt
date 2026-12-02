@@ -1,0 +1,28 @@
+source: C:/Users/Studio/AppData/Local/VICE-KNIGHTS/benchmarks/20261129-001312/density64-v2-20261129-103331-a0cf4ead/all-samples.csv
+value: total_ns; 96 groups by ["passes", "pages", "layout", "mode"]; 5760 training samples; run 3 held out
+bound        tested  exceeded   covered%  worst/bound  bound/med
+p95            2880       300      89.58         2.29       1.15
+p99            2880       110      96.18         1.84       1.25
+max            2880       110      96.18         1.84       1.25
+max x1.25      2880         6      99.79         1.47       1.56
+max x2         2880         0     100.00         0.92       2.50
+
+source: C:/Users/Studio/AppData/Local/VICE-KNIGHTS/benchmarks/20261129-001312/density64-v2-20261129-103331-a0cf4ead/all-samples.csv
+value: gpu_readback_ns; 96 groups by ["passes", "pages", "layout", "mode"]; 5760 training samples; run 3 held out
+bound        tested  exceeded   covered%  worst/bound  bound/med
+p95            2880       200      93.06         1.61       1.33
+p99            2880        67      97.67         1.27       1.49
+max            2880        67      97.67         1.27       1.49
+max x1.25      2880         1      99.97         1.01       1.86
+max x2         2880         0     100.00         0.63       2.98
+
+source: C:/Users/Studio/AppData/Local/VICE-KNIGHTS/benchmarks/20261129-001312/selective64-20261129-013838/all-samples.csv
+value: total_ns; 12 groups by ["direction", "dirty_pages", "layout"]; 720 training samples; run 3 held out
+bound        tested  exceeded   covered%  worst/bound  bound/med
+p95             360        36      90.00         2.54       1.26
+p99             360        10      97.22         1.44       1.60
+max             360        10      97.22         1.44       1.60
+max x1.25       360         2      99.44         1.15       2.00
+max x2          360         0     100.00         0.72       3.20
+
+usage: trinity-foundation calibrate <samples.csv> <value-column> <group,columns> [run-column]
