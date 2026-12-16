@@ -1,4 +1,4 @@
-# VICE UniMemory Trinity: research and development report
+# UniMemory Trinity: research and development report
 
 Date: 2026-12-01. Protocol version 0.1. Status: research prototype, nothing measured under load yet.
 

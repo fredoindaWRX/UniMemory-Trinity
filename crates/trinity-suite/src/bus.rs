@@ -93,7 +93,7 @@ impl Bus {
     pub fn snapshot(&self) -> Value {
         let model = self.model.lock().unwrap_or_else(|e| e.into_inner());
         json!({
-            "suite": "VICE UniMemory Trinity",
+            "suite": "UniMemory Trinity",
             "protocol": trinity_protocol::PROTOCOL_VERSION,
             "mode": self.mode,
             "uptime_s": self.seconds(),
