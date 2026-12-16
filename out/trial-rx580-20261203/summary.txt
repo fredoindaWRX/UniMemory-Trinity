@@ -1,0 +1,7 @@
+case     frame med frame p99 frame max frames late lent/offer burst late burst worst    chunks/s   coord %
+alone         2.54      5.76     57.53      4/5403       0.0      0/480        34.3         NaN     0.000
+idle          2.48      2.72     14.73      1/5402       0.0      0/480        22.2         NaN     0.000
+naive         1.00     50.99     91.80   1059/5400      16.0    180/480      1717.7       697.8     0.000
+trinity       2.55     53.50     99.46   1402/5414       8.0     42/480      1003.2       257.4     0.000
+
+medians over 3 rounds of 30 s (after 6 s warm-up); late frames and late burst buffers are totals; deadline 600 ms; times in ms

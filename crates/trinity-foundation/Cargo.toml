@@ -1,0 +1,9 @@
+[package]
+name = "trinity-foundation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+trinity-protocol = { path = "../trinity-protocol" }
+serde_json.workspace = true

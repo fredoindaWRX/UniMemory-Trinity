@@ -1,0 +1,15 @@
+UniMemory Trinity, mode shadow. Panel: http://127.0.0.1:9979  Ctrl+C stops it.
+[     0.0s] genesis: platform identity 7178a9ad190520c0 (start); its profile knows 3 programs
+[     0.8s] foundation: limits from Genesis: 4 cards, 31859 MB of memory
+[     1.9s] foundation: memory guard: memory is critical: 1.2 GB physical and 11.6 GB commit free
+[     1.9s] foundation: memory guard: would ask the owner to stop python.exe (9556) holding 13.7 GB: one of Nori's programs (ComfyUI_windows_portable\python_embeded\python.exe) running without her app having started it
+[     1.9s] foundation: memory guard: Nori is not running; her model needs this memory free to start
+[     2.8s] foundation: would hold back python.exe (9556) for victory.exe: its card's memory is tight, the PC's memory is tight
+[     2.8s] foundation: would hold back claude.exe (20096) for victory.exe: its card's memory is tight, the PC's memory is tight
+[    10.8s] intelligence: NVIDIA GeForce RTX 4080 SUPER fills in about 108 s at this rate
+[    14.8s] foundation: would hold back brave.exe (34156) for victory.exe: its card's memory is tight, the PC's memory is critical
+[    17.8s] foundation: would release brave.exe (34156): no longer in the background
+[    18.8s] foundation: would hold back brave.exe (34156) for victory.exe: its card's memory is tight, the PC's memory is critical
+[    24.9s] foundation: would release brave.exe (34156): no longer in the background
+[    25.8s] foundation: would release python.exe, claude.exe: the suite is stopping
+stopped after 27 s; messages between layers: {"foundation>intelligence":25,"genesis>foundation":1,"genesis>intelligence":1,"intelligence>foundation":13,"intelligence>genesis":1}

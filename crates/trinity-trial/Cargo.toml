@@ -1,0 +1,20 @@
+[package]
+name = "trinity-trial"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+trinity-protocol = { path = "../trinity-protocol" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_Threading",
+] }

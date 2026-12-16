@@ -1,0 +1,19 @@
+#!/bin/busybox sh
+# The VM's whole operating system above the kernel: load Foundation, run Intelligence, switch off.
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+mount -t efivarfs efivarfs /sys/firmware/efi/efivars
+echo "== VM: Linux $(uname -r), $(nproc) processors, $(grep MemTotal /proc/meminfo | tr -s ' ') =="
+insmod /trinity_foundation.ko || echo "TRINITY-VM-FAILED: the kernel part did not load"
+sleep 1
+/trinity-intelligence 8
+rmmod trinity_foundation
+echo "== kernel log =="
+dmesg | grep -i -E "trinity|taint" | tail -60
+echo "== the report left in the firmware for the next boot =="
+tail -c +5 /sys/firmware/efi/efivars/TrinityFoundation-7c1e5a2f-93b4-4d11-a0c6-54524e495459
+echo TRINITY-VM-DONE
+sync
+poweroff -f

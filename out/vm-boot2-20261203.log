@@ -1,0 +1,192 @@
+== QEMU, acceleration: kvm ==
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+== Trinity Genesis (firmware) ==
+  trinity=1
+  boot=2
+  fw_vendor=Ubuntu distribution of EDK II
+  fw_revision=0x10000
+  uefi=2.7
+  secure_boot=-1
+  cpus=2
+  cpus_enabled=2
+  mem_usable_mb=1017
+  mem_reserved_kb=12847740
+  mem_firmware_runtime_kb=3348
+  mem_top=0x3feec000
+  mem_map_entries=131
+  config_tables=11
+  smbios=0x3f988000
+  smbios3=0x3f986000
+  acpi_rsdp=0x3fb7e014
+  foundation_seen=1
+  sample_ms=50
+  why=last boot was under pressure
+  last_boot=1
+  last_samples=555
+  last_tight_samples=468
+  last_holds=24
+  last_busy_peak=100
+  last_mem_min_available_mb=838
+  last_intelligence_seen=1
+  tsc_entry=4122119067
+  tsc_handoff=4175271978
+  handed to the kernel part: yes
+EFI stub: Loaded initrd from command line option
+== VM: Linux 6.8.0-149-generic, 2 processors, MemTotal: 978232 kB ==
+== Trinity Intelligence (programs) ==
+  2 processors; the deadline program works 10 ms of every 16.7 ms; 6 background programs
+TRIAL alone   background=0  frames=480 late=0 median_ms=9.75 p99_ms=10.56 worst_ms=11.83
+TRIAL shadow  background=6  frames=480 late=480 median_ms=34.85 p99_ms=47.83 worst_ms=69.11
+TRIAL on      background=6  frames=480 late=1 median_ms=9.85 p99_ms=12.24 worst_ms=27.28
+TRIAL shadow2 background=6  frames=480 late=480 median_ms=34.11 p99_ms=46.19 worst_ms=59.06
+TRIAL on2     background=6  frames=480 late=2 median_ms=9.82 p99_ms=12.73 worst_ms=39.79
+== Foundation's state, read from the kernel ==
+[foundation]
+mode=on
+genesis_seen=1
+boot=2
+sample_ms=50
+samples=1121
+tight_samples=944
+busy_percent=100
+busy_peak=100
+mem_available_mb=838
+mem_total_mb=955
+holds=24
+releases=24
+report_written=1
+[intelligence]
+connected=1
+name=trinity-intelligence
+deadline_pid=0
+background=
+[genesis]
+trinity=1
+boot=2
+fw_vendor=Ubuntu distribution of EDK II
+fw_revision=0x10000
+uefi=2.7
+secure_boot=-1
+cpus=2
+cpus_enabled=2
+mem_usable_mb=1017
+mem_reserved_kb=12847740
+mem_firmware_runtime_kb=3348
+mem_top=0x3feec000
+mem_map_entries=131
+config_tables=11
+smbios=0x3f988000
+smbios3=0x3f986000
+acpi_rsdp=0x3fb7e014
+foundation_seen=1
+sample_ms=50
+why=last boot was under pressure
+last_boot=1
+last_samples=555
+last_tight_samples=468
+last_holds=24
+last_busy_peak=100
+last_mem_min_available_mb=838
+last_intelligence_seen=1
+tsc_entry=4122119067
+tsc_handoff=4175271978
+[decisions]
+[ 33477 ms] would hold back trinity-intelli (111) for 108: the processors are 99% busy
+[ 33477 ms] would hold back trinity-intelli (112) for 108: the processors are 99% busy
+[ 33477 ms] would hold back trinity-intelli (113) for 108: the processors are 99% busy
+[ 33477 ms] would hold back trinity-intelli (114) for 108: the processors are 99% busy
+[ 49801 ms] would release trinity-intelli (109): Intelligence withdrew its intent
+[ 49801 ms] would release trinity-intelli (110): Intelligence withdrew its intent
+[ 49801 ms] would release trinity-intelli (111): Intelligence withdrew its intent
+[ 49801 ms] would release trinity-intelli (112): Intelligence withdrew its intent
+[ 49801 ms] would release trinity-intelli (113): Intelligence withdrew its intent
+[ 49801 ms] would release trinity-intelli (114): Intelligence withdrew its intent
+[ 49806 ms] mode on
+[ 49807 ms] program 115 has the deadline
+[ 49831 ms] held back trinity-intelli (116) for 115: the processors are 99% busy
+[ 49831 ms] held back trinity-intelli (117) for 115: the processors are 99% busy
+[ 49831 ms] held back trinity-intelli (118) for 115: the processors are 99% busy
+[ 49831 ms] held back trinity-intelli (119) for 115: the processors are 99% busy
+[ 49831 ms] held back trinity-intelli (120) for 115: the processors are 99% busy
+[ 49831 ms] held back trinity-intelli (121) for 115: the processors are 99% busy
+[ 57860 ms] released trinity-intelli (116): Intelligence withdrew its intent
+[ 57860 ms] released trinity-intelli (117): Intelligence withdrew its intent
+[ 57860 ms] released trinity-intelli (118): Intelligence withdrew its intent
+[ 57860 ms] released trinity-intelli (119): Intelligence withdrew its intent
+[ 57860 ms] released trinity-intelli (120): Intelligence withdrew its intent
+[ 57860 ms] released trinity-intelli (121): Intelligence withdrew its intent
+== kernel log ==
+[    0.591056] trinity_foundation: module verification failed: signature and/or required key missing - tainting kernel
+[    0.591236] trinity foundation: Genesis handed over boot 2; sampling every 50 ms
+[    1.611413] trinity foundation: Intelligence connected: trinity-intelligence
+[    1.611630] trinity foundation: program 93 has the deadline
+[    9.623917] trinity foundation: program 94 has the deadline
+[    9.700623] trinity foundation: would hold back trinity-intelli (95) for 94: the processors are 100% busy
+[    9.700627] trinity foundation: would hold back trinity-intelli (96) for 94: the processors are 100% busy
+[    9.700627] trinity foundation: would hold back trinity-intelli (97) for 94: the processors are 100% busy
+[    9.700628] trinity foundation: would hold back trinity-intelli (98) for 94: the processors are 100% busy
+[    9.700628] trinity foundation: would hold back trinity-intelli (99) for 94: the processors are 100% busy
+[    9.700629] trinity foundation: would hold back trinity-intelli (100) for 94: the processors are 100% busy
+[   26.036842] trinity foundation: would release trinity-intelli (95): Intelligence withdrew its intent
+[   26.036848] trinity foundation: would release trinity-intelli (96): Intelligence withdrew its intent
+[   26.036849] trinity foundation: would release trinity-intelli (97): Intelligence withdrew its intent
+[   26.036849] trinity foundation: would release trinity-intelli (98): Intelligence withdrew its intent
+[   26.036850] trinity foundation: would release trinity-intelli (99): Intelligence withdrew its intent
+[   26.036850] trinity foundation: would release trinity-intelli (100): Intelligence withdrew its intent
+[   26.039272] trinity foundation: mode on
+[   26.039329] trinity foundation: program 101 has the deadline
+[   26.078626] trinity foundation: held back trinity-intelli (102) for 101: the processors are 100% busy
+[   26.078628] trinity foundation: held back trinity-intelli (103) for 101: the processors are 100% busy
+[   26.078629] trinity foundation: held back trinity-intelli (104) for 101: the processors are 100% busy
+[   26.078630] trinity foundation: held back trinity-intelli (105) for 101: the processors are 100% busy
+[   26.078631] trinity foundation: held back trinity-intelli (106) for 101: the processors are 100% busy
+[   26.078638] trinity foundation: held back trinity-intelli (107) for 101: the processors are 100% busy
+[   34.061750] trinity foundation: released trinity-intelli (102): Intelligence withdrew its intent
+[   34.061756] trinity foundation: released trinity-intelli (103): Intelligence withdrew its intent
+[   34.061757] trinity foundation: released trinity-intelli (104): Intelligence withdrew its intent
+[   34.061758] trinity foundation: released trinity-intelli (105): Intelligence withdrew its intent
+[   34.061759] trinity foundation: released trinity-intelli (106): Intelligence withdrew its intent
+[   34.061760] trinity foundation: released trinity-intelli (107): Intelligence withdrew its intent
+[   34.067134] trinity foundation: mode shadow
+[   34.067220] trinity foundation: program 108 has the deadline
+[   34.068627] trinity foundation: would hold back trinity-intelli (109) for 108: the processors are 99% busy
+[   34.068629] trinity foundation: would hold back trinity-intelli (110) for 108: the processors are 99% busy
+[   34.068630] trinity foundation: would hold back trinity-intelli (111) for 108: the processors are 99% busy
+[   34.068630] trinity foundation: would hold back trinity-intelli (112) for 108: the processors are 99% busy
+[   34.068631] trinity foundation: would hold back trinity-intelli (113) for 108: the processors are 99% busy
+[   34.068631] trinity foundation: would hold back trinity-intelli (114) for 108: the processors are 99% busy
+[   50.392795] trinity foundation: would release trinity-intelli (109): Intelligence withdrew its intent
+[   50.392800] trinity foundation: would release trinity-intelli (110): Intelligence withdrew its intent
+[   50.392801] trinity foundation: would release trinity-intelli (111): Intelligence withdrew its intent
+[   50.392801] trinity foundation: would release trinity-intelli (112): Intelligence withdrew its intent
+[   50.392802] trinity foundation: would release trinity-intelli (113): Intelligence withdrew its intent
+[   50.392803] trinity foundation: would release trinity-intelli (114): Intelligence withdrew its intent
+[   50.398189] trinity foundation: mode on
+[   50.398265] trinity foundation: program 115 has the deadline
+[   50.422616] trinity foundation: held back trinity-intelli (116) for 115: the processors are 99% busy
+[   50.422619] trinity foundation: held back trinity-intelli (117) for 115: the processors are 99% busy
+[   50.422627] trinity foundation: held back trinity-intelli (118) for 115: the processors are 99% busy
+[   50.422628] trinity foundation: held back trinity-intelli (119) for 115: the processors are 99% busy
+[   50.422629] trinity foundation: held back trinity-intelli (120) for 115: the processors are 99% busy
+[   50.422630] trinity foundation: held back trinity-intelli (121) for 115: the processors are 99% busy
+[   58.451698] trinity foundation: released trinity-intelli (116): Intelligence withdrew its intent
+[   58.451702] trinity foundation: released trinity-intelli (117): Intelligence withdrew its intent
+[   58.451704] trinity foundation: released trinity-intelli (118): Intelligence withdrew its intent
+[   58.451705] trinity foundation: released trinity-intelli (119): Intelligence withdrew its intent
+[   58.451705] trinity foundation: released trinity-intelli (120): Intelligence withdrew its intent
+[   58.451706] trinity foundation: released trinity-intelli (121): Intelligence withdrew its intent
+[   58.522648] trinity foundation: unloaded; report for Genesis written
+== the report left in the firmware for the next boot ==
+trinity=1
+boot=2
+samples=1122
+tight_samples=944
+holds=24
+busy_peak=100
+mem_min_available_mb=838
+intelligence_seen=1
+mode=on
+uptime_ms=57902
+TRINITY-VM-DONE
+[   58.622663] reboot: Power down

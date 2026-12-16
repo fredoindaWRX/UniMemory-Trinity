@@ -1,0 +1,16 @@
+UniMemory Trinity, mode shadow. Panel: http://127.0.0.1:9979  Ctrl+C stops it.
+[     0.0s] genesis: platform identity 7178a9ad190520c0 (start); its profile knows 0 programs
+[     0.2s] foundation: limits from Genesis: 4 cards, 31859 MB of memory
+[     8.2s] intelligence: demo-game connected, deadline 250 ms
+[     8.3s] foundation: loan 0 of client 1 (40 ms to restore, 250 ms allowed): admitted
+[     8.3s] foundation: loan 1 of client 1 (40 ms to restore, 250 ms allowed): admitted
+[     8.3s] foundation: loan 2 of client 1 (40 ms to restore, 250 ms allowed): admitted
+[     8.3s] foundation: loan 3 of client 1 (100 ms to restore, 250 ms allowed): admitted
+[     8.3s] foundation: loan 4 of client 1 (100 ms to restore, 250 ms allowed): refused
+[    11.2s] intelligence: NVIDIA GeForce RTX 4080 SUPER fills in about 97 s at this rate
+[    12.2s] foundation: would hold back ChatGPT.exe (14084) for victory.exe: the processor is at 96%
+[    12.2s] foundation: would hold back brave.exe (27552) for victory.exe: the processor is at 96%
+[    24.2s] foundation: would release ChatGPT.exe, brave.exe: nothing is short any more
+[    37.2s] intelligence: NVIDIA GeForce RTX 4080 SUPER fills in about 69 s at this rate
+[    70.2s] intelligence: demo-game disconnected; its loans are recalled
+stopped after 76 s; messages between layers: {"foundation>genesis":2,"foundation>intelligence":82,"genesis>foundation":1,"genesis>intelligence":1,"intelligence>foundation":31,"intelligence>genesis":2}

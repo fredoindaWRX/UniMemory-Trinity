@@ -1,0 +1,30 @@
+MODEL SIMULATION, seed 20261201. Not a hardware measurement.
+
+Admitted at AnyRecallOrder; random recall times; steps take 30-100% of bound
+  whole-group EDF dispatch (the rule the proof assumes)    books 1943  loans  7414  scenarios 194300  with a miss      0 (0.00%)  missed deadlines      0
+  per-step EDF dispatch (finer, not covered by the proof)  books 1943  loans  7414  scenarios 194300  with a miss      0 (0.00%)  missed deadlines      0
+
+Admitted at SimultaneousRecall only; per-step EDF dispatch
+  all recalled together, steps take exactly their bound    books 1970  loans  8627  scenarios 197000  with a miss   9200 (4.67%)  missed deadlines   9400
+  all recalled together, steps take 30-100% of bound       books 1970  loans  8627  scenarios 197000  with a miss   1377 (0.70%)  missed deadlines   1425
+  random recall times, steps take 30-100% of bound         books 1970  loans  8627  scenarios 197000  with a miss   1613 (0.82%)  missed deadlines   1624
+MODEL SIMULATION, seed 7. Not a hardware measurement.
+
+Admitted at AnyRecallOrder; random recall times; steps take 30-100% of bound
+  whole-group EDF dispatch (the rule the proof assumes)    books 1962  loans  7547  scenarios 196200  with a miss      0 (0.00%)  missed deadlines      0
+  per-step EDF dispatch (finer, not covered by the proof)  books 1962  loans  7547  scenarios 196200  with a miss      1 (0.00%)  missed deadlines      1
+
+Admitted at SimultaneousRecall only; per-step EDF dispatch
+  all recalled together, steps take exactly their bound    books 1976  loans  8536  scenarios 197600  with a miss   9600 (4.86%)  missed deadlines  10000
+  all recalled together, steps take 30-100% of bound       books 1976  loans  8536  scenarios 197600  with a miss   1501 (0.76%)  missed deadlines   1568
+  random recall times, steps take 30-100% of bound         books 1976  loans  8536  scenarios 197600  with a miss   1464 (0.74%)  missed deadlines   1479
+MODEL SIMULATION, seed 99991. Not a hardware measurement.
+
+Admitted at AnyRecallOrder; random recall times; steps take 30-100% of bound
+  whole-group EDF dispatch (the rule the proof assumes)    books 1948  loans  7466  scenarios 194800  with a miss      0 (0.00%)  missed deadlines      0
+  per-step EDF dispatch (finer, not covered by the proof)  books 1948  loans  7466  scenarios 194800  with a miss      0 (0.00%)  missed deadlines      0
+
+Admitted at SimultaneousRecall only; per-step EDF dispatch
+  all recalled together, steps take exactly their bound    books 1984  loans  8634  scenarios 198400  with a miss  11200 (5.65%)  missed deadlines  12200
+  all recalled together, steps take 30-100% of bound       books 1984  loans  8634  scenarios 198400  with a miss   1604 (0.81%)  missed deadlines   1658
+  random recall times, steps take 30-100% of bound         books 1984  loans  8634  scenarios 198400  with a miss   1484 (0.75%)  missed deadlines   1493

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>UniMemory Trinity</title>
+<style>
+  body { margin: 0; padding: 20px; background: #0d1117; color: #d6dde6; font: 14px/1.45 "Segoe UI", sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #8b96a5; margin-bottom: 16px; }
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: #161b22; border: 1px solid #2a323d; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 2px; }
+  .card .what { color: #8b96a5; font-size: 12px; margin-bottom: 8px; }
+  .g h2 { color: #e3b341; } .f h2 { color: #58a6ff; } .i h2 { color: #7ee787; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+  .row span:first-child { color: #8b96a5; white-space: nowrap; }
+  .row span:last-child { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 6px; background: #2a323d; border-radius: 3px; margin: 2px 0 6px; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: #58a6ff; }
+  .tight i { background: #e3b341; } .critical i { background: #f85149; }
+  .wide { margin-top: 12px; display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 2px 6px 2px 0; vertical-align: top; }
+  td.t { color: #8b96a5; white-space: nowrap; width: 1%; }
+  .mode { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #2a323d; font-size: 12px; margin-left: 8px; }
+  .genesis { color: #e3b341; } .foundation { color: #58a6ff; } .intelligence { color: #7ee787; }
+</style>
+<h1>UniMemory Trinity <span class="mode" id="mode"></span></h1>
+<div class="sub" id="sub"></div>
+<div class="layers">
+  <div class="card g"><h2>Genesis</h2><div class="what">attached to the firmware</div><div id="g"></div></div>
+  <div class="card f"><h2>Foundation</h2><div class="what">attached to the operating system</div><div id="f"></div></div>
+  <div class="card i"><h2>Intelligence</h2><div class="what">attached to the running programs</div><div id="i"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2 style="color:#f0883e">Memory guard</h2><div class="what">watches for Nori running out of memory · recommends only, never stops anything</div><div id="m"></div></div>
+<div class="wide">
+  <div class="card"><h2>Messages between layers</h2><div id="traffic"></div><table id="recent"></table></div>
+  <div class="card"><h2>Decisions</h2><table id="decisions"></table></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const row = (a, b) => `<div class="row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+const gb = b => (b / 2 ** 30).toFixed(1) + " GB";
+const bar = (used, total, level) => `<div class="bar ${level}"><i style="width:${Math.min(100, 100 * used / Math.max(1, total))}%"></i></div>`;
+async function tick() {
+  try {
+    const s = await (await fetch("/state")).json();
+    $("mode").textContent = "mode: " + s.mode;
+    $("sub").textContent = `protocol ${s.protocol.major}.${s.protocol.minor} · running ${Math.round(s.uptime_s)} s`;
+    const c = s.genesis?.capabilities ?? {}, fw = c.firmware ?? {};
+    $("g").innerHTML = row("Board", fw.board) + row("BIOS", `${fw.bios_vendor ?? ""} ${fw.bios_version ?? ""}`) + row("BIOS date", fw.bios_date)
+      + row("Secure Boot", fw.secure_boot == null ? "unknown" : fw.secure_boot ? "on" : "off")
+      + row("Processor", `${c.cpu?.cores} cores / ${c.cpu?.logical} threads`) + row("Memory", gb(c.memory?.total_bytes ?? 0) + ` @ ${c.memory?.speed_mts ?? "?"} MT/s`)
+      + (c.adapters ?? []).map(a => row(a.name, gb(a.dedicated_bytes))).join("")
+      + row("Firmware tables", c.acpi_tables) + row("Identity", c.identity) + row("Probes", `${s.genesis?.probes} (${s.genesis?.last_probe_reason})`)
+      + row("Programs known", Object.keys(s.genesis?.profile?.programs ?? {}).length);
+    const f = s.foundation ?? {}, p = f.pressure ?? {};
+    $("f").innerHTML = (f.error ? row("Error", f.error) : "")
+      + row("Processor", (p.cpu_percent ?? 0).toFixed(0) + " %") + bar(p.cpu_percent ?? 0, 100, p.cpu_percent >= 85 ? "tight" : "")
+      + row("Memory free", gb(p.ram?.available_bytes ?? 0) + " · " + (p.ram?.level ?? "")) + bar((p.ram?.total_bytes ?? 0) - (p.ram?.available_bytes ?? 0), p.ram?.total_bytes, p.ram?.level)
+      + (p.adapters ?? []).map(a => row(a.name, `${gb(a.used_bytes)} of ${gb(a.total_bytes)} · ${a.level}`) + bar(a.used_bytes, a.total_bytes, a.level)).join("")
+      + row("Held back", (f.held_back ?? []).map(h => h.name + (h.applied ? "" : " (would)")).join(", ") || "none")
+      + row("Loans outstanding", f.loans_outstanding ?? 0) + row("Suite's own cost", (f.suite_core_percent ?? 0).toFixed(2) + " % of one core");
+    const m = f.memory_guard ?? {}, mp = m.programs ?? {};
+    $("m").innerHTML = (m.error ? row("Error", m.error) : "")
+      + row("Memory free", `${gb(m.ram?.available_bytes ?? 0)} of ${gb(m.ram?.total_bytes ?? 0)} · ${m.ram?.level ?? ""}`) + bar((m.ram?.total_bytes ?? 0) - (m.ram?.available_bytes ?? 0), m.ram?.total_bytes, m.ram?.level)
+      + row("Commit free", `${gb(m.commit?.available_bytes ?? 0)} of ${gb(m.commit?.total_bytes ?? 0)} · ${m.commit?.level ?? ""}`)
+      + row("Falling to critical in", m.seconds_to_critical == null ? "not falling" : Math.round(m.seconds_to_critical) + " s")
+      + row("Nori", mp.nori_running ? `running · ${mp.nori_processes} processes · ${gb(mp.nori_private_bytes ?? 0)}` : "not running")
+      + row("Her programs outside her app", (mp.outside_her_app ?? []).map(p => `${p.name} (${p.pid}) ${gb(p.private_bytes)}`).join(", ") || "none")
+      + row("Biggest", (mp.biggest ?? []).slice(0, 4).map(p => `${p.name} ${gb(p.private_bytes)}`).join(", "))
+      + (m.level !== "ok" && (mp.recommendations ?? []).length ? `<div style="margin-top:6px">${mp.recommendations.map(r => `<div>• ${esc(r)}</div>`).join("")}</div>` : "");
+    const i = s.intelligence ?? {};
+    $("i").innerHTML = row("In front", i.foreground?.name ?? "nothing using a card")
+      + row("Background", (i.background ?? []).map(b => b.name).join(", ") || "none")
+      + row("Connected programs", (i.connected ?? []).map(c => c.name).join(", ") || "none")
+      + row("Programs known", i.known_programs ?? 0)
+      + (i.programs ?? []).slice(0, 10).map(q => row(`${q.name} · ${q.role}`, `${(q.card_bytes / 2 ** 20).toFixed(0)} MB · ${q.card_use_percent.toFixed(0)} %`)).join("");
+    $("traffic").innerHTML = Object.entries(s.traffic ?? {}).map(([k, v]) => row(k.replace(">", " → "), v)).join("");
+    $("recent").innerHTML = (s.recent ?? []).slice(0, 12).map(m => `<tr><td class="t">${m.t.toFixed(0)} s</td><td><span class="${m.from}">${m.from}</span> → <span class="${m.to}">${m.to}</span>: ${esc(m.topic)}</td></tr>`).join("");
+    $("decisions").innerHTML = (s.decisions ?? []).slice(0, 25).map(d => `<tr><td class="t">${d.t.toFixed(0)} s</td><td class="${d.layer}">${d.layer}</td><td>${esc(d.what)}</td></tr>`).join("");
+  } catch (e) { $("sub").textContent = "the suite is not answering"; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</html>

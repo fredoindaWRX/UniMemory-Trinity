@@ -1,0 +1,660 @@
+{
+  "protocol": {
+    "major": 0,
+    "minor": 1
+  },
+  "firmware": {
+    "kind": "uefi",
+    "secure_boot": true,
+    "smbios_version": "3.8",
+    "bios_vendor": "American Megatrends International, LLC.",
+    "bios_version": "F41a",
+    "bios_date": "03/11/2026",
+    "board_vendor": "Gigabyte Technology Co., Ltd.",
+    "board_product": "B650 AORUS ELITE AX V2"
+  },
+  "acpi_tables": [
+    {
+      "signature": "MCFG",
+      "length": 60,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "FACP",
+      "length": 276,
+      "revision": 6,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "APIC",
+      "length": 350,
+      "revision": 6,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "IVRS",
+      "length": 510,
+      "revision": 2,
+      "oem_id": "AMD",
+      "oem_table_id": "AmdTable"
+    },
+    {
+      "signature": "HPET",
+      "length": 56,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "FPDT",
+      "length": 68,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "MSDM",
+      "length": 85,
+      "revision": 3,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "HWIN",
+      "length": 108,
+      "revision": 0,
+      "oem_id": "GBT",
+      "oem_table_id": "AMD"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "FIDT",
+      "length": 157,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "VFCT",
+      "length": 105120,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "BGRT",
+      "length": 56,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "TPM2",
+      "length": 76,
+      "revision": 4,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "WPBT",
+      "length": 52,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "MHSP",
+      "length": 200,
+      "revision": 4,
+      "oem_id": "AMD",
+      "oem_table_id": "AGESA"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "WSMT",
+      "length": 40,
+      "revision": 1,
+      "oem_id": "ALASKA",
+      "oem_table_id": "A M I"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    },
+    {
+      "signature": "SSDT",
+      "length": 47918,
+      "revision": 2,
+      "oem_id": "GBT",
+      "oem_table_id": "GSWApp"
+    }
+  ],
+  "pcie_ecam": [
+    {
+      "base_address": 3758096384,
+      "segment": 0,
+      "start_bus": 0,
+      "end_bus": 255
+    }
+  ],
+  "processors": [
+    {
+      "socket": "AM5",
+      "version": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "max_speed_mhz": 5250,
+      "current_speed_mhz": 4700,
+      "cores": 8,
+      "threads": 16
+    }
+  ],
+  "cpu": {
+    "logical_processors": 16,
+    "cores": [
+      {
+        "group": 0,
+        "mask": 3,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 12,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 48,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 192,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 768,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 3072,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 12288,
+        "smt": true,
+        "efficiency_class": 0
+      },
+      {
+        "group": 0,
+        "mask": 49152,
+        "smt": true,
+        "efficiency_class": 0
+      }
+    ],
+    "caches": [
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 3
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 3
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 3
+      },
+      {
+        "level": 3,
+        "kind": "unified",
+        "size_bytes": 100663296,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 65535
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 12
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 12
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 12
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 48
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 48
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 48
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 192
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 192
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 192
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 768
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 768
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 768
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 3072
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 3072
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 3072
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 12288
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 12288
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 12288
+      },
+      {
+        "level": 1,
+        "kind": "data",
+        "size_bytes": 49152,
+        "line_size": 64,
+        "associativity": 12,
+        "group": 0,
+        "shared_mask": 49152
+      },
+      {
+        "level": 1,
+        "kind": "instruction",
+        "size_bytes": 32768,
+        "line_size": 64,
+        "associativity": 8,
+        "group": 0,
+        "shared_mask": 49152
+      },
+      {
+        "level": 2,
+        "kind": "unified",
+        "size_bytes": 1048576,
+        "line_size": 64,
+        "associativity": 16,
+        "group": 0,
+        "shared_mask": 49152
+      }
+    ],
+    "numa_nodes": 1,
+    "madt_enabled_lapics": 16
+  },
+  "memory": {
+    "total_physical_bytes": 33407348736,
+    "available_physical_bytes": 7743590400,
+    "commit_limit_bytes": 89241923584,
+    "modules": [
+      {
+        "locator": "DIMM 1",
+        "bank": "P0 CHANNEL A",
+        "size_bytes": 17179869184,
+        "rated_speed_mts": 6000,
+        "configured_speed_mts": 6000,
+        "part_number": "UD5-6000"
+      },
+      {
+        "locator": "DIMM 1",
+        "bank": "P0 CHANNEL B",
+        "size_bytes": 17179869184,
+        "rated_speed_mts": 6000,
+        "configured_speed_mts": 6000,
+        "part_number": "UD5-6000"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "designation": "PCIE1",
+      "slot_type": 170,
+      "data_bus_width": 13,
+      "in_use": true
+    },
+    {
+      "designation": "J3502",
+      "slot_type": 23,
+      "data_bus_width": 10,
+      "in_use": true
+    },
+    {
+      "designation": "PCIE3",
+      "slot_type": 168,
+      "data_bus_width": 10,
+      "in_use": false
+    }
+  ],
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "vendor_id": 4318,
+      "device_id": 9986,
+      "luid": "00000000:000170F1",
+      "software": false,
+      "dedicated_video_bytes": 16824401920,
+      "shared_system_bytes": 16703674368,
+      "local_budget_bytes": 16019095552,
+      "local_usage_bytes": 0,
+      "nonlocal_budget_bytes": 15898368000
+    },
+    {
+      "name": "AMD Radeon(TM) Graphics",
+      "vendor_id": 4098,
+      "device_id": 5056,
+      "luid": "00000000:0001B973",
+      "software": false,
+      "dedicated_video_bytes": 482099200,
+      "shared_system_bytes": 16703674368,
+      "local_budget_bytes": 16380467200,
+      "local_usage_bytes": 0,
+      "nonlocal_budget_bytes": 0
+    },
+    {
+      "name": "Radeon RX 580 Series",
+      "vendor_id": 4098,
+      "device_id": 26591,
+      "luid": "00000000:0001A36D",
+      "software": false,
+      "dedicated_video_bytes": 8531038208,
+      "shared_system_bytes": 16703674368,
+      "local_budget_bytes": 7725731840,
+      "local_usage_bytes": 0,
+      "nonlocal_budget_bytes": 15898368000
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "vendor_id": 4318,
+      "device_id": 9986,
+      "luid": "00000000:00027663",
+      "software": false,
+      "dedicated_video_bytes": 16824401920,
+      "shared_system_bytes": 16703674368,
+      "local_budget_bytes": 16019095552,
+      "local_usage_bytes": 0,
+      "nonlocal_budget_bytes": 15898368000
+    },
+    {
+      "name": "Microsoft Basic Render Driver",
+      "vendor_id": 5140,
+      "device_id": 140,
+      "luid": "00000000:0001A30F",
+      "software": true,
+      "dedicated_video_bytes": 0,
+      "shared_system_bytes": 16703674368,
+      "local_budget_bytes": 15898368000,
+      "local_usage_bytes": 0,
+      "nonlocal_budget_bytes": 0
+    }
+  ],
+  "volumes": [
+    {
+      "root": "C:\\",
+      "total_bytes": 1999207657472,
+      "free_bytes": 438138593280
+    }
+  ],
+  "gaps": [
+    "acpi: Windows returns only the first table per signature, so later SSDTs are not listed",
+    "acpi: no SRAT, so memory is a single NUMA domain as far as firmware says",
+    "pcie: negotiated link width and speed per device need configuration-space reads, which user mode cannot do",
+    "storage: only the system volume is sized; drive bus type and queue depth are not probed yet"
+  ]
+}

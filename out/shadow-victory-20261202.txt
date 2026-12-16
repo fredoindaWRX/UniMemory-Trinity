@@ -1,0 +1,84 @@
+source: timings.csv
+mode: shadow (decide and log, never act); bounds from runs ["1", "2"], run 3 held out; bound = quantile 1 x 2; safety 1 ms
+
+step               size       trained source      bound ms  median ms    tested  exceeded  covered% worst/bound
+copy_back          le1M          4789 measured       0.996     0.0483       412         0   100.000        0.35
+copy_back          le4K        550382 measured       3.064     0.0029    368601         1   100.000        1.02
+copy_back          le64K       133989 measured       4.626     0.0117     87401         0   100.000        0.18
+refresh            le16M        40539 measured     338.677     0.2863     25380         0   100.000        0.30
+refresh            le1M        464676 measured     171.192     0.0629    225008         0   100.000        0.38
+refresh            le256M         406 measured     420.332     2.0320        44         0   100.000        0.21
+refresh            le4K       1122506 measured      18.520     0.0011    750318         0   100.000        0.23
+refresh            le64K       818911 measured      84.847     0.0147    494620         0   100.000        0.76
+submit_to_proven   0            72206 measured     423.518    13.6240     47831         0   100.000        0.16
+
+gate (phase 3): bounds cover at least 97% of held-out step times: 100.000% -> PASSED
+
+loans: one per refresh size class; recovery = refresh (cpu) then submit_to_proven (card). Modelled pairing, not a recorded recovery.
+deadline ms admitted                           refused                     trials  with miss late/recov. worst finish ms
+       16.7 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       33.3 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       50.0 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+      100.0 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+      250.0 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+      500.0 le4K                               le64K le1M le16M le256M      20000          0     0/20000           84.43
+     1000.0 le4K le64K                         le1M le16M le256M            20000          0     0/40000          508.14
+     2000.0 le4K le64K le1M                    le16M le256M                 15943          0     0/47829          931.66
+
+#########
+source: timings.csv
+mode: shadow (decide and log, never act); bounds from runs ["1", "2"], run 3 held out; bound = quantile 0.99 x 1; safety 1 ms
+
+step               size       trained source      bound ms  median ms    tested  exceeded  covered% worst/bound
+copy_back          le1M          4789 measured       0.184     0.0483       412         1    99.757        1.90
+copy_back          le4K        550382 measured       0.046     0.0029    368601      3756    98.981       68.25
+copy_back          le64K       133989 measured       0.091     0.0117     87401       563    99.356        9.28
+refresh            le16M        40539 measured       5.295     0.2863     25380        78    99.693       19.01
+refresh            le1M        464676 measured       1.480     0.0629    225008      1695    99.247       43.84
+refresh            le256M         406 measured      87.356     2.0320        44         1    97.727        1.00
+refresh            le4K       1122506 measured       0.029     0.0011    750318      4588    99.389      149.37
+refresh            le64K       818911 measured       0.958     0.0147    494620      3966    99.198       67.07
+submit_to_proven   0            72206 measured      47.689    13.6240     47831        54    99.887        1.39
+
+gate (phase 3): bounds cover at least 97% of held-out step times: 99.265% -> PASSED
+
+loans: one per refresh size class; recovery = refresh (cpu) then submit_to_proven (card). Modelled pairing, not a recorded recovery.
+deadline ms admitted                           refused                     trials  with miss late/recov. worst finish ms
+       16.7 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       33.3 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       50.0 le4K                               le64K le1M le16M le256M      20000         21    21/20000           65.93
+      100.0 le4K le64K                         le1M le16M le256M            20000         22    22/40000          130.98
+      250.0 le4K le64K le1M le16M              le256M                       11957          0     0/47828          244.77
+      500.0 le4K le64K le1M le16M le256M       -                               44          0       0/220          226.24
+     1000.0 le4K le64K le1M le16M le256M       -                               44          0       0/220          226.24
+     2000.0 le4K le64K le1M le16M le256M       -                               44          0       0/220          226.24
+
+#########
+source: timings.csv
+mode: shadow (decide and log, never act); bounds from runs ["1", "2"], run 3 held out; bound = quantile 0.999 x 1.25; safety 1 ms
+
+step               size       trained source      bound ms  median ms    tested  exceeded  covered% worst/bound
+copy_back          le1M          4789 measured       0.440     0.0483       412         0   100.000        0.80
+copy_back          le4K        550382 measured       0.189     0.0029    368601       245    99.934       16.48
+copy_back          le64K       133989 measured       0.243     0.0117     87401        28    99.968        3.47
+refresh            le16M        40539 measured      29.283     0.2863     25380        13    99.949        3.44
+refresh            le1M        464676 measured       5.301     0.0629    225008        75    99.967       12.24
+refresh            le256M         406 measured     262.708     2.0320        44         0   100.000        0.33
+refresh            le4K       1122506 measured       0.315     0.0011    750318       200    99.973       13.58
+refresh            le64K       818911 measured       3.948     0.0147    494620       139    99.972       16.28
+submit_to_proven   0            72206 measured      78.118    13.6240     47831         0   100.000        0.85
+
+gate (phase 3): bounds cover at least 97% of held-out step times: 99.965% -> PASSED
+
+loans: one per refresh size class; recovery = refresh (cpu) then submit_to_proven (card). Modelled pairing, not a recorded recovery.
+deadline ms admitted                           refused                     trials  with miss late/recov. worst finish ms
+       16.7 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       33.3 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+       50.0 -                                  le4K le64K le1M le16M le256M       0          0         0/0            0.00
+      100.0 le4K                               le64K le1M le16M le256M      20000          0     0/20000           66.22
+      250.0 le4K le64K le1M                    le16M le256M                 15943          0     0/47829          222.65
+      500.0 le4K le64K le1M le16M              le256M                       11957          0     0/47828          299.72
+     1000.0 le4K le64K le1M le16M le256M       -                               44          0       0/220          348.25
+     2000.0 le4K le64K le1M le16M le256M       -                               44          0       0/220          348.25
+
+#########

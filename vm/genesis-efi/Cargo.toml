@@ -1,0 +1,14 @@
+[package]
+name = "trinity-genesis-efi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# Built for x86_64-unknown-uefi, so it stands apart from the Windows workspace.
+[workspace]
+
+[dependencies]
+uefi = { version = "0.41", features = ["alloc", "global_allocator", "panic_handler"] }
+
+[profile.release]
+opt-level = "s"

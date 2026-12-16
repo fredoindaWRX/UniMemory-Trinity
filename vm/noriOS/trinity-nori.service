@@ -1,0 +1,13 @@
+[Unit]
+Description=UniMemory Trinity Intelligence: tells the kernel part which processes are Nori's
+After=systemd-modules-load.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/trinity-nori run /etc/trinity/nori.conf
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

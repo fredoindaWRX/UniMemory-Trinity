@@ -1,0 +1,19 @@
+[Unit]
+Description=UniMemory Trinity trial on Nori OS (test copy only)
+ConditionPathExists=/etc/trinity/run-test
+After=multi-user.target trinity-nori.service
+Wants=trinity-nori.service
+
+[Service]
+Type=oneshot
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+# Let her window come up first, so the trial measures the real Nori OS desktop.
+ExecStartPre=/bin/sleep 45
+ExecStart=/bin/sh /usr/local/sbin/trinity-nori-test.sh
+ExecStartPost=/bin/sh -c 'grep -q poweroff /etc/trinity/run-test && systemctl poweroff || true'
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
