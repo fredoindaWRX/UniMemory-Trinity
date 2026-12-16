@@ -2,6 +2,8 @@
 
 Private research prototype for VICE UniMemory Trinity.
 
+**Separate from the UniMemory desktop app.** The UniMemory desktop app (`UniMemory.exe` / `UniMemory.dll`, repository `VICE-UniMemory-0.1.0-preview`) is its own project. This suite contains none of its code or binaries, builds without it, and is never installed into it. The one point of contact is optional: `crates/trinity-protocol/tests/um_compat.rs` checks that Trinity reads the app's off/shadow/on mode text the same way, and only when `UNIMEMORY_DLL` names that DLL; otherwise it skips.
+
 - `docs/TRINITY-RND.md`: part 1, prior art, architecture, lending model.
 - `docs/PROOF-CARRYING-LOANS.md`: part 2, recovery certificates, falsification, measurements.
 
